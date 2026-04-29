@@ -1,0 +1,13 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<BlockListItem>
+
+@using Umbraco.Cms.Core.Models.Blocks
+
+@{
+    var row = Model.Content;
+
+    var code = row.Value<string>("code");
+}
+
+<section class="code-item">
+    @Html.Raw(code)
+</section> 

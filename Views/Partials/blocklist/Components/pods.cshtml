@@ -1,0 +1,52 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<BlockListItem>
+
+@using Umbraco.Cms.Core.Models.Blocks
+
+@{
+    var row = Model.Content;
+
+    var cards = row.Value<BlockListModel>("pod");
+}
+
+@if (cards != null && cards.Any())
+{
+    @* <link href="/css/pod.css" rel="stylesheet" asp-append-version="true" /> *@
+    <section class="value-cards-section">
+        <div class="container">
+        <div class="value-cards-container">
+
+            @foreach (var card in cards)
+            {
+                var content = card.Content;
+
+                var image = content.Value<IPublishedContent>("image");
+                var heading = content.Value<string>("heading");
+                var description = content.Value<string>("description");
+
+                <div class="value-card">
+
+                    @if (image != null)
+                    {
+                        <div class="value-card-icon">
+                            <img src="@image.Url()" alt="@heading" />
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrWhiteSpace(heading))
+                    {
+                        <h3>@Html.Raw(heading)</h3>
+                    }
+
+                    @if (!string.IsNullOrWhiteSpace(description))
+                    {
+                        <div class="card-description">@Html.Raw(description)</div>
+                    }
+
+                </div>
+            }
+
+        </div>
+    </div>
+
+    </section>
+}

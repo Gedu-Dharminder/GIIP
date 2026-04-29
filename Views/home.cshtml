@@ -1,0 +1,23 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.Home>
+
+@using Clean.Core.Models.ViewModels
+@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels
+
+@{
+    Layout = "master.cshtml";
+    var headCss = Model.Value<string>("headCss");
+	 ViewData["headCss"] = !string.IsNullOrEmpty(headCss) ? headCss : " ";
+    var bodyCss = Model.Value<string>("bodyCss");
+	 ViewData["bodyCss"] = !string.IsNullOrEmpty(bodyCss) ? bodyCss : " ";
+	 var javaScript = Model.Value<string>("javaScript");
+	 ViewData["javaScript"] = !string.IsNullOrEmpty(javaScript) ? javaScript : " ";
+}
+
+@await Html.PartialAsync("~/Views/Partials/pageHeader.cshtml", new PageHeaderViewModel(Model.Name, Model.Title, Model.Subtitle, Model.MainImage))
+
+@if (Model.ContentRows != null)
+{
+
+       @Html.GetBlockListHtml(Model.ContentRows)
+
+}

@@ -1,0 +1,59 @@
+﻿@inherits UmbracoViewPage
+@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels
+
+@{
+    var homePage = Model.AncestorOrSelf<ContentModels.Home>();
+}
+
+<!-- Footer-->
+<footer>
+    <div class="container">
+        <div class="footer-logo">
+            <img src="/media/vucddgyk/footer-logo.svg">
+        </div>
+        <div class="address">
+            <ul>
+                <li>
+                    <span class="icon"><img src="/media/uidaw14i/location-white.svg" /></span> London, United Kingdom
+                </li>
+                <li>
+                    <a href="mailto:- info@impactinfra.global"><span class="icon"><img src="/media/nvwnynng/mail-white.svg" /></span> info@impactinfra.global</a>
+                </li> 
+                <li>
+                    <a href="https://www.linkedin.com/company/global-impact-infra-partners/"><span class="icon"><img src="/media/f44lbyeo/linkedin-white.svg" /></span> LinkedIn</a>
+                </li>
+            </ul>
+        </div>  
+        <div class="footer-links">
+            <ul>
+             @foreach (var page in homePage.Children.Where(x => !x.Value<bool>("hideFromTopNavigation")))
+                {
+                    <li class="footer-nav-item">
+                        <a class="footer-nav-link px-lg-3 py-3 py-lg-4" href="@(page.Url())">@(page.Name)</a>
+                    </li>
+                }
+            </ul>
+        </div>
+        <div class="divider"></div>
+        <div class="row gx-4 gx-lg-5 justify-content-between sub-footer">
+            <div class="col-md-12 col-lg-6 col-xl-6 p-0">
+                @* @if (homePage.SocialIconLinks != null && homePage.SocialIconLinks.Any())
+                {
+                    <ul class="list-inline text-center">
+                        @Html.GetBlockListHtml(homePage.SocialIconLinks)
+                    </ul>
+                }  *@
+                <p class="CopyrightTitle">@Umbraco.GetDictionaryValue("Footer.CopyrightTitle") &copy; @DateTime.Now.Year @Umbraco.GetDictionaryValue("Footer.CopyrightStatement")</p>
+            </div>
+            <div class="col-md-12 col-lg-6 col-xl-6 p-0">
+                <div class="links">
+                    <ul>
+                        <li class="link-item"><a href="#">Regulatory Disclaimer</a></li>
+                        <li class="link-item"><a href="#">Jersey-Specific Language</a></li>
+                        <li class="link-item"><a href="#">No Reliance Clause</a></li>
+                        </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
