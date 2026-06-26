@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Rewrite;
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
+
 builder.CreateUmbracoBuilder()
     .AddBackOffice()
     .AddWebsite()
